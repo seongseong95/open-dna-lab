@@ -1,5 +1,7 @@
 "use client";
 
+import "./guide.css";
+
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Dna, Microscope, ShieldCheck } from "lucide-react";
 
