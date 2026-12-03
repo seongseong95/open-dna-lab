@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import AccountControl from "@/components/account-control";
 import {
   Activity, ArrowDownRight, ArrowRight, BookOpen, Check, ChevronDown,
   CircleHelp, Dna, FlaskConical, Globe2, Heart, Info, Layers3, Menu,
