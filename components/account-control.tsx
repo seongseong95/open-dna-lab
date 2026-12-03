@@ -56,7 +56,10 @@ export default function AccountControl() {
       if (mode === "signup") {
         const { data, error } = await supabase.auth.signUp({
           email, password,
-          options: {\n            data: { display_name: displayName },\n            emailRedirectTo: "https://open-dna-lab.vercel.app/",\n          },
+          options: {
+            data: { display_name: displayName },
+            emailRedirectTo: "https://open-dna-lab.vercel.app/",
+          },
         });
         if (error) throw error;
         if (!data.session) setMessage("가입 요청이 완료됐어요. 이메일 인증 링크를 확인한 뒤 로그인해 주세요.");
