@@ -76,7 +76,7 @@ export default function Home() {
           {navItems.map((item) => <button key={item.id} className={tab === item.id ? "nav-link active" : "nav-link"} onClick={() => setTab(item.id)}><item.icon size={16} />{item.label}</button>)}
           <a className="nav-link" href="/guide"><BookOpen size={16} />기초 가이드</a>
         </nav>
-        <div className="header-actions"><button className="language-button"><Globe2 size={15} /> KR <ChevronDown size={13} /></button><button className="login-button" onClick={() => setNotice("회원가입 기능은 다음 개발 단계에서 연결할 예정이에요.")}>로그인 <ArrowRight size={15} /></button><button className="mobile-menu" onClick={() => setMobileMenu(!mobileMenu)} aria-label="메뉴">{mobileMenu ? <X /> : <Menu />}</button></div>
+        <div className="header-actions"><button className="language-button"><Globe2 size={15} /> KR <ChevronDown size={13} /></button><AccountControl /><button className="mobile-menu" onClick={() => setMobileMenu(!mobileMenu)} aria-label="메뉴">{mobileMenu ? <X /> : <Menu />}</button></div>
         {mobileMenu && <div className="mobile-nav">{navItems.map((item) => <button key={item.id} onClick={() => { setTab(item.id); setMobileMenu(false); }}>{item.label}</button>)}</div>}
       </header>
 
