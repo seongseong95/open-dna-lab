@@ -17,7 +17,8 @@ function gcPercent(sequence: string) {
   return Math.round(((valid.match(/[GC]/g) || []).length / valid.length) * 100);
 }
 function complement(sequence: string) {
-  return sequence.toUpperCase().replace(/[^ATGC]/g, "").split("").map((base) => ({ A: "T", T: "A", G: "C", C: "G" }[base] || base)).join("");
+  const pairs: Record<string, string> = { A: "T", T: "A", G: "C", C: "G" };
+  return sequence.toUpperCase().replace(/[^ATGC]/g, "").split("").map((base) => pairs[base] || base).join("");
 }
 
 export default function Home() {
