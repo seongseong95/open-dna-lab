@@ -37,3 +37,29 @@
 .account-logout{display:flex;align-items:center;gap:7px;margin:16px 0 0 auto;border:0;background:none;color:#77847c;font-size:10px}
 .spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:620px){.account-modal{padding:27px 20px}.account-modal h2{font-size:23px}}
+
+/* Readability pass: stronger contrast and comfortable text sizing */
+:root{--ink:#10251b;--muted:#46594d;--line:#d3ded5}
+body{color:#10251b}
+.nav-link,.language-button,.side-link,.file-label,.text-button,.subtle-button,.reverse-button{color:#405248}
+.hero-description,.section-heading p,.principle-grid p,.join-banner p,.hero-note,.edit-status,.sidebar-help,.sidebar-help p,.stats-strip span,.sidebar-label,.panel-kicker,.beta-label,.lock-label,.line-number,.sequence-hint,.editor-footnote,.coming-note,.quick-edit span,.result-metrics span,.result-metrics small,.analysis-result>p,.research-meta,.research-item p,.post-item small,.community-intro p,footer,footer>a:last-child{color:#45594c}
+.guide-page{color:#10251b}
+.guide-hero>p,.guide-chapter p,.guide-howto ol,.guide-safety p,.guide-toc a,.guide-footer{color:#405449}
+.guide-pills span{color:#285b40}
+.account-close{color:#405449}
+.account-lead{color:#405449;font-size:13px}
+.account-kicker{font-size:10px}
+.account-form label{color:#30483a;font-size:12px;font-weight:600}
+.account-form input,.project-create input,.project-create textarea{font-size:14px;color:#10251b;border-color:#bdcfc1}
+.account-form input::placeholder,.project-create input::placeholder,.project-create textarea::placeholder{color:#68786d;opacity:1}
+.account-switch{font-size:12px;font-weight:600}
+.account-message{color:#174f35;font-size:12px;background:#e7f2e9}
+.account-safety{color:#526258;font-size:11px}
+.project-create>strong{color:#294b38;font-size:13px}
+.project-list-title{font-size:13px}
+.project-list-title span{color:#405449}
+.account-projects strong{font-size:13px;color:#14291e}
+.account-projects small{font-size:11px;color:#526258}
+.account-projects article>span{font-size:10px;color:#405449}
+.account-empty{color:#526258;font-size:12px;border-color:#bdcfc1}
+.account-logout{color:#405449;font-size:12px}
