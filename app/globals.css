@@ -63,3 +63,27 @@ body{color:#10251b}
 .account-projects article>span{font-size:10px;color:#405449}
 .account-empty{color:#526258;font-size:12px;border-color:#bdcfc1}
 .account-logout{color:#405449;font-size:12px}
+
+
+/* High-contrast typography: replace muted gray text with near-black */
+:root{--ink:#080b09;--muted:#111}
+body{color:#080b09}
+.nav-link:not(.active),.language-button,.text-button,.hero-description,.hero-note,
+.stats-strip span,.section-heading p,.beta-label,.sidebar-label,.panel-kicker,
+.side-link:not(.selected),.lock-label,.sidebar-help,.sidebar-help p,.file-label,
+.line-number,.sequence-hint,.edit-status,.subtle-button,.quick-edit span,
+.reverse-button,.editor-footnote,.coming-note,.result-metrics span,
+.result-metrics small,.analysis-result>p,.search-box,.research-meta,
+.research-item p,.research-item>svg,.empty-state,.community-intro p,
+.post-item small,.principle-grid p,.join-banner p,footer,footer>a:last-child,
+.floating-tag small,.visual-caption,.account-close,.account-lead,
+.account-form label,.account-form input::placeholder,
+.project-create input::placeholder,.project-create textarea::placeholder,
+.account-switch,.account-safety,.account-projects small,
+.account-projects article>span,.account-empty,.account-logout,
+.guide-hero>p,.guide-chapter p,.guide-howto ol,.guide-safety p,
+.guide-toc a,.guide-footer{color:#080b09!important}
+.account-form input,.project-create input,.project-create textarea,
+.search-box input{color:#080b09}
+.account-form input::placeholder,.project-create input::placeholder,
+.project-create textarea::placeholder{opacity:1}
