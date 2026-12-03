@@ -87,3 +87,20 @@ body{color:#080b09}
 .search-box input{color:#080b09}
 .account-form input::placeholder,.project-create input::placeholder,
 .project-create textarea::placeholder{opacity:1}
+
+/* 15pt minimum for interface text */
+.nav-link,.language-button,.text-button,.hero-description,.hero-note,.stats-strip span,
+.section-heading p,.beta-label,.sidebar-label,.panel-kicker,.side-link,.lock-label,
+.sidebar-help,.sidebar-help p,.file-label,.line-number,.sequence-hint,.edit-status,
+.subtle-button,.quick-edit span,.reverse-button,.editor-footnote,.coming-note,
+.result-metrics span,.result-metrics small,.analysis-result>p,.search-box,.research-meta,
+.research-item p,.empty-state,.community-intro p,.post-item small,.principle-grid p,
+.join-banner p,footer,.floating-tag small,.visual-caption,.account-close,.account-lead,
+.account-kicker,.account-form label,.account-form input::placeholder,
+.project-create input::placeholder,.project-create textarea::placeholder,
+.account-switch,.account-message,.account-safety,.project-create>strong,
+.project-list-title,.project-list-title span,.account-projects strong,
+.account-projects small,.account-projects article>span,.account-empty,.account-logout,
+.guide-hero>p,.guide-chapter p,.guide-howto ol,.guide-safety p,.guide-toc a,
+.guide-footer,small{font-size:20px!important;line-height:1.55!important;letter-spacing:normal!important}
+input,textarea,button,select{font-size:20px}
