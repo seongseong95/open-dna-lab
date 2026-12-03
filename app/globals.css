@@ -104,3 +104,191 @@ body{color:#080b09}
 .guide-hero>p,.guide-chapter p,.guide-howto ol,.guide-safety p,.guide-toc a,
 .guide-footer,small{font-size:20px!important;line-height:1.55!important;letter-spacing:normal!important}
 input,textarea,button,select{font-size:20px}
+
+
+/* UX rebalance after 15pt typography increase */
+html{font-size:20px}
+body{font-family:"Malgun Gothic","맑은 고딕",Arial,sans-serif!important;font-size:20px;line-height:1.65;color:#080b09}
+main{overflow-x:hidden}
+p{line-height:1.75}
+.site-header{max-width:1320px;height:86px;padding-inline:34px}
+.desktop-nav{gap:24px}
+.nav-link,.language-button,.login-button{font-size:17px!important}
+.brand{font-size:23px}
+.hero{max-width:1280px;min-height:550px;padding-top:96px;padding-bottom:88px;gap:64px}
+.hero-description{font-size:20px!important;line-height:1.85!important}
+.hero-note{font-size:16px!important;line-height:1.6!important;align-items:flex-start}
+.primary-button,.text-button{font-size:18px!important;padding:15px 20px}
+.text-button{padding:10px 0}
+.eyebrow,.announcement,.announcement-right,.visual-caption{font-size:14px!important;letter-spacing:.07em}
+.floating-tag{font-size:16px}
+.floating-tag small{font-size:13px!important}
+.stats-strip{max-width:1280px;padding:25px 34px}
+.stats-strip strong{font-size:17px}
+.stats-strip span{font-size:17px!important;line-height:1.45!important}
+.workspace-section{max-width:1280px;padding:105px 34px 112px}
+.section-heading{margin-bottom:42px;gap:28px}
+.section-heading h2,.principles h2{font-size:36px;line-height:1.35}
+.section-heading p{font-size:18px!important;line-height:1.7!important}
+.beta-label{font-size:14px!important}
+.workspace-layout{grid-template-columns:245px minmax(0,1fr);min-height:620px}
+.workspace-sidebar{padding:30px 18px}
+.sidebar-label,.panel-kicker{font-size:14px!important;line-height:1.4!important}
+.side-link{font-size:17px!important;line-height:1.45!important;padding:14px 12px;gap:12px}
+.side-count,.lock-label{font-size:14px!important}
+.sidebar-help{padding:18px 15px}
+.sidebar-help strong{font-size:17px}
+.sidebar-help p,.sidebar-help button{font-size:16px!important;line-height:1.65!important}
+.workspace-main{padding:34px 38px}
+.panel-top h3{font-size:22px;line-height:1.4}
+.demo-chip{font-size:13px!important;padding:8px 12px}
+.editor-toolbar{margin-top:30px;padding:14px 16px}
+.file-label{font-size:15px!important}
+.editor-toolbar button{font-size:16px!important;padding:6px}
+.sequence-area{min-height:155px;padding:22px 22px 34px 58px}
+.sequence-area textarea{font:17px/1.9 "DM Mono",monospace!important;letter-spacing:.1em}
+.line-number,.sequence-hint{font-size:14px!important}
+.editor-actions{padding:17px 0}
+.edit-status{font-size:16px!important}
+.subtle-button,.analyze-button{font-size:16px!important;padding:12px 15px}
+.quick-edit{gap:18px;padding:22px 0 14px;flex-wrap:wrap}
+.quick-edit strong{font-size:17px}
+.quick-edit span{font-size:16px!important;line-height:1.5!important}
+.base-buttons{gap:7px}
+.base-button{width:38px;height:38px;font-size:17px}
+.reverse-button{font-size:15px!important}
+.editor-footnote,.coming-note{font-size:15px!important;line-height:1.65!important}
+.inline-notice{font-size:16px!important;padding:12px 14px;line-height:1.5}
+.analysis-result{padding:20px}
+.result-heading h4{font-size:18px}
+.result-metrics{gap:12px}
+.result-metrics>div{padding:15px}
+.result-metrics span,.result-metrics small{font-size:14px!important}
+.result-metrics strong{font-size:23px}
+.analysis-result>p{font-size:15px!important;line-height:1.7!important}
+.search-box{padding:14px 16px;font-size:17px}
+.search-box input{font-size:17px!important}
+.research-item{padding:22px 10px;gap:17px}
+.research-meta{font-size:14px!important}
+.research-item h4,.post-item h4{font-size:18px;line-height:1.5}
+.research-item p{font-size:16px!important;line-height:1.65!important}
+.empty-state{font-size:16px!important}
+.community-intro{padding:24px 20px}
+.community-intro strong{font-size:18px}
+.community-intro p,.post-item small{font-size:15px!important;line-height:1.55!important}
+.post-item{padding:20px 10px}
+.post-item>span{font-size:14px!important}
+.principles{padding-top:88px;padding-bottom:96px}
+.principle-grid{gap:40px}
+.principle-grid h3{font-size:19px}
+.principle-grid p{font-size:17px!important;line-height:1.75!important}
+.join-banner{max-width:1280px;padding:84px 34px}
+.join-banner h2{font-size:36px;line-height:1.4}
+.join-banner p{font-size:17px!important;line-height:1.7!important}
+footer{font-size:14px!important;gap:18px;padding:25px 34px}
+.account-modal{width:min(100%,560px);padding:38px;max-height:88vh}
+.account-modal h2{font-size:30px}
+.account-lead{font-size:17px!important;line-height:1.7!important}
+.account-form label{font-size:16px!important}
+.account-form input,.project-create input,.project-create textarea{font-size:18px!important;padding:14px 15px}
+.account-submit{font-size:18px!important}
+.account-switch,.account-message{font-size:16px!important;line-height:1.6!important}
+.account-safety{font-size:14px!important;line-height:1.65!important}
+.project-create>strong,.project-list-title{font-size:17px!important}
+.project-list-title span,.account-projects article>span{font-size:14px!important}
+.account-projects strong{font-size:17px!important}
+.account-projects small{font-size:15px!important;line-height:1.55!important}
+.account-empty,.account-logout{font-size:16px!important}
+.toast{font-size:16px;line-height:1.5;padding:15px 18px;max-width:min(480px,calc(100vw - 32px))}
+@media(max-width:900px){
+ .desktop-nav{gap:12px}
+ .nav-link{font-size:15px!important;gap:5px}
+ .workspace-layout{grid-template-columns:205px minmax(0,1fr)}
+ .workspace-main{padding:28px 24px}
+ .hero{gap:35px}
+}
+@media(max-width:680px){
+ .announcement{height:auto;min-height:36px;padding:7px 12px;font-size:11px!important;text-align:center;line-height:1.4}
+ .announcement-right{display:none}
+ .site-header{height:70px;padding:0 18px}
+ .brand{font-size:21px}
+ .hero{display:grid;grid-template-columns:1fr;padding:58px 22px 48px;gap:30px;min-height:0}
+ .hero h1{font-size:clamp(37px,10vw,48px);line-height:1.25;margin:20px 0}
+ .hero-description{font-size:18px!important;line-height:1.75!important}
+ .hero-buttons{align-items:flex-start;flex-wrap:wrap;gap:12px;margin-top:24px}
+ .primary-button,.text-button{font-size:16px!important;padding:13px 15px}
+ .hero-note{font-size:14px!important;margin-top:22px}
+ .hero-visual{height:265px}
+ .floating-tag{font-size:13px;padding:7px 9px}
+ .floating-tag small{font-size:11px!important}
+ .visual-caption{font-size:10px!important}
+ .stats-strip{grid-template-columns:1fr 1fr;gap:16px;padding:20px 22px}
+ .stats-strip div{padding:0;gap:9px;border:0}
+ .stats-strip strong{font-size:15px}
+ .stats-strip span{font-size:14px!important}
+ .workspace-section{padding:68px 15px 75px}
+ .section-heading{display:block;margin-bottom:25px}
+ .section-heading h2{font-size:27px;line-height:1.4}
+ .section-heading p{font-size:16px!important;line-height:1.65!important}
+ .beta-label{margin-top:16px;font-size:12px!important}
+ .workspace-layout{display:block;min-height:0}
+ .workspace-sidebar{display:none}
+ .workspace-main{padding:22px 15px}
+ .panel-top{align-items:flex-start;gap:10px}
+ .panel-top h3{font-size:18px}
+ .panel-kicker{font-size:11px!important}
+ .demo-chip{font-size:10px!important;white-space:nowrap;padding:6px 8px}
+ .editor-toolbar{margin-top:22px;padding:10px}
+ .file-label{font-size:12px!important}
+ .editor-toolbar button{font-size:13px!important}
+ .sequence-area{padding:17px 12px 32px 39px;min-height:135px}
+ .sequence-area textarea{font-size:14px!important;letter-spacing:.04em;line-height:1.8!important}
+ .line-number,.sequence-hint{font-size:11px!important}
+ .editor-actions{align-items:flex-start;gap:12px;flex-direction:column}
+ .edit-status{font-size:14px!important}
+ .action-group{width:100%;display:grid;grid-template-columns:1fr 1.5fr}
+ .subtle-button,.analyze-button{justify-content:center;font-size:14px!important;padding:12px 8px}
+ .quick-edit{align-items:flex-start;gap:12px}
+ .quick-edit>div:first-child{width:100%}
+ .quick-edit strong{font-size:16px}
+ .quick-edit span{font-size:14px!important}
+ .base-button{width:38px;height:38px}
+ .reverse-button{font-size:13px!important;margin-left:auto}
+ .editor-footnote,.coming-note{font-size:13px!important;line-height:1.6!important}
+ .result-metrics{grid-template-columns:1fr;gap:7px}
+ .result-metrics>div{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+ .result-metrics span{margin:0;font-size:13px!important}
+ .result-metrics strong{font-size:18px}
+ .analysis-result>p{font-size:13px!important}
+ .search-box input{font-size:15px!important}
+ .research-item{align-items:flex-start;gap:10px;padding:17px 4px}
+ .research-item h4,.post-item h4{font-size:16px;line-height:1.5}
+ .research-item p{font-size:14px!important}
+ .research-meta{font-size:12px!important}
+ .community-intro{align-items:flex-start;padding:18px 14px}
+ .community-intro strong{font-size:16px}
+ .community-intro p,.post-item small{font-size:13px!important}
+ .post-item{align-items:flex-start;gap:9px;padding:16px 4px}
+ .post-item>span{font-size:11px!important;white-space:nowrap}
+ .principles{padding:62px 22px}
+ .principles h2{font-size:29px}
+ .principle-grid{grid-template-columns:1fr;gap:24px}
+ .principle-grid h3{font-size:17px}
+ .principle-grid p{font-size:15px!important;line-height:1.7!important}
+ .join-banner{padding:58px 22px;gap:12px}
+ .join-banner h2{font-size:27px}
+ .join-banner p{font-size:14px!important}
+ .join-mark{width:94px;height:94px;flex-shrink:0}
+ .join-mark svg{width:42px}
+ .join-mark span{font-size:7px}
+ footer{padding:20px;gap:12px;font-size:11px!important}
+ .account-modal{padding:28px 20px}
+ .account-modal h2{font-size:24px}
+ .account-lead{font-size:15px!important}
+ .account-form input,.project-create input,.project-create textarea{font-size:16px!important}
+ .account-form label,.account-switch,.account-message{font-size:14px!important}
+ .account-safety{font-size:12px!important}
+ .account-projects strong{font-size:15px!important}
+ .account-projects small{font-size:13px!important}
+ .toast{left:12px;right:12px;bottom:12px;max-width:none;font-size:14px}
+}
