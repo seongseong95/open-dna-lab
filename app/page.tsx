@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import AccountControl from "@/components/account-control";
 import DataCenter from "@/components/data-center";
+import MolecularPreview from "@/components/molecular-preview";
 import {
   Activity, ArrowDownRight, ArrowRight, BookOpen, Check, ChevronDown,
   CircleHelp, Dna, FlaskConical, Globe2, Heart, Info, Layers3, Menu,
@@ -112,6 +113,7 @@ export default function Home() {
               {notice && <div className="inline-notice"><Info size={14} />{notice}<button onClick={() => setNotice("")} aria-label="알림 닫기"><X size={13} /></button></div>}
               <div className="quick-edit"><div><strong>빠른 편집</strong><span>원하는 염기를 선택해 첫 번째 위치를 바꿔보세요.</span></div><div className="base-buttons">{["A", "T", "G", "C"].map((base) => <button key={base} className={`base-button base-${base.toLowerCase()}`} onClick={() => replaceAt(0, base)}>{base}</button>)}</div><button className="reverse-button" onClick={copyReverse}>상보적 역방향 <ArrowRight size={13} /></button></div>
               {analysisOpen && <div className="analysis-result"><div className="result-heading"><div><span className="panel-kicker">QUICK ANALYSIS</span><h4><Activity size={17} /> 서열 기초 분석 결과</h4></div><button onClick={() => setAnalysisOpen(false)} aria-label="결과 닫기"><X size={16} /></button></div><div className="result-metrics"><div><span>서열 길이</span><strong>{length.toLocaleString()} <small>bp</small></strong></div><div><span>GC 비율</span><strong>{gc}<small>%</small></strong></div><div><span>유효성</span><strong className="valid-result"><Check size={15} /> {valid ? "정상" : "확인 필요"}</strong></div></div><div className="gc-bar"><div style={{ width: `${gc}%` }} /></div><p>GC 비율은 전체 염기 중 구아닌(G)과 사이토신(C)이 차지하는 비율입니다. 이 결과는 기본 서열 통계이며 유전자 기능이나 건강 상태를 예측하지 않습니다.</p></div>}
+              <MolecularPreview sequence={cleanSequence} original={original} valid={valid} />
               <div className="editor-footnote"><Info size={14} /> 이 편집기는 교육용 예제 서열을 다룹니다. 실제 생물학적 실험이나 DNA 합성을 수행하지 않습니다.</div>
             </div>}
             {tab === "research" && <DataCenter />}
