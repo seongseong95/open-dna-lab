@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 type Tab = "explore" | "research" | "community";
-const starter = "ATGCGTACGTTAGCTAGCTAACGGTACCTGATCGATCG";
+const starter = "ATGGCTGAACTGCCGTTCAAGGGTATCGACCTGAAACGTGCTGGT";
 
 function gcPercent(sequence: string) {
   const valid = sequence.toUpperCase().replace(/[^ATGC]/g, "");
