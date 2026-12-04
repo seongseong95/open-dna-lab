@@ -1,1 +1,1 @@
-alphagenome==0.9.0
+alphagenome==2.0.0
