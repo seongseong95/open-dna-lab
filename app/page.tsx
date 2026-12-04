@@ -40,7 +40,7 @@ export default function Home() {
   const changed = cleanSequence !== original;
 
   function updateSequence(value: string) {
-    setSequence(value.toUpperCase().replace(/[^ATGCatgc\s]/g, ""));
+    setSequence(value.toUpperCase());
     setNotice("");
   }
   function replaceAt(index: number, base: string) {
