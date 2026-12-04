@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import AccountControl from "@/components/account-control";
 import DataCenter from "@/components/data-center";
 import MolecularPreview from "@/components/molecular-preview";
@@ -30,6 +30,12 @@ export default function Home() {
   const [original, setOriginal] = useState(starter);
   const [analysisOpen, setAnalysisOpen] = useState(false);
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    if (!notice) return;
+    const timeoutId = window.setTimeout(() => setNotice(""), 3000);
+    return () => window.clearTimeout(timeoutId);
+  }, [notice]);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [search, setSearch] = useState("");
   const [selectedPosition, setSelectedPosition] = useState(0);
