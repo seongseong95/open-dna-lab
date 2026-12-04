@@ -122,8 +122,8 @@ export default function AccountControl() {
     if (!supabase || !session?.user || !pendingGene) return;
     setBusy(true); setMessage("");
     const gene = pendingGene;
-    const sourceUrl = gene.external_id?.match(/NCBI Gene:(\\d+)/)?.[1]
-      ? `https://www.ncbi.nlm.nih.gov/gene/${gene.external_id.match(/NCBI Gene:(\\d+)/)?.[1]}`
+    const sourceUrl = gene.external_id?.match(/NCBI Gene:(\d+)/)?.[1]
+      ? `https://www.ncbi.nlm.nih.gov/gene/${gene.external_id.match(/NCBI Gene:(\d+)/)?.[1]}`
       : "https://www.ncbi.nlm.nih.gov/gene/";
     const { data, error } = await supabase.from("research_projects").insert({
       owner_id: session.user.id,
