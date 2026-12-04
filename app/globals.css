@@ -454,3 +454,32 @@ footer{font-size:14px!important;gap:18px;padding:25px 34px}
 @media(max-width:1180px){.editor-workbench{grid-template-columns:minmax(300px,.9fr) minmax(380px,1.1fr);gap:12px}.live-preview-pane{padding:10px}}
 @media(max-width:900px){.editor-workbench{grid-template-columns:1fr}.live-preview-pane{position:relative;top:auto;max-height:none;overflow:visible}.live-preview-pane .molecular-grid{grid-template-columns:1fr 1fr}.live-preview-pane .structure-viewer-grid{grid-template-columns:1fr 1fr}.live-preview-pane .structure-canvas{height:220px}}
 @media(max-width:600px){.live-preview-pane .molecular-grid,.live-preview-pane .structure-viewer-grid{grid-template-columns:1fr}.live-preview-pane .molecule-card{grid-template-columns:1fr}.position-grid{grid-template-columns:repeat(auto-fill,minmax(31px,1fr));gap:3px;padding:7px}.position-base{height:42px}.base-edit-row{gap:5px}.base-edit-row>span{width:100%;margin-bottom:4px}.live-preview-title h4{font-size:15px}}
+
+/* Larger, readable live molecular previews */
+.live-preview-pane .molecular-grid{grid-template-columns:1fr!important;gap:14px}
+.live-preview-pane .molecule-card{display:block!important}
+.live-preview-pane .molecule-card-title{padding:13px 15px;font-size:14px}
+.live-preview-pane .helix-stage{min-height:340px;padding:12px}
+.live-preview-pane .helix-stage svg{display:block;width:min(100%,340px);height:320px;margin:0 auto}
+.live-preview-pane .protein-stage{min-height:260px;padding:12px}
+.live-preview-pane .protein-stage svg{display:block;width:100%;height:240px;min-height:240px;overflow:visible}
+.live-preview-pane .helix-caption{font-size:11px;margin-top:8px}
+.live-preview-pane .molecule-legend,.live-preview-pane .protein-summary{padding:11px 13px;font-size:11px}
+.live-preview-pane .structure-viewer-section{padding:14px}
+.live-preview-pane .structure-viewer-head h4{font-size:15px}
+.live-preview-pane .structure-viewer-grid{grid-template-columns:1fr;gap:13px}
+.live-preview-pane .structure-card-head{padding:12px 14px}
+.live-preview-pane .structure-card-head strong{font-size:12px}
+.live-preview-pane .structure-canvas{height:360px;min-height:360px}
+.live-preview-pane .fold-controls{padding:14px;gap:12px}
+.live-preview-pane .fold-controls p{font-size:11px;line-height:1.6}
+.live-preview-pane .fold-controls button{min-height:44px;font-size:13px}
+.live-preview-pane .structure-edit-status p,.live-preview-pane .molecular-note p{font-size:11px;line-height:1.7}
+.live-preview-pane .molecular-result{font-size:11px}
+@media(max-width:600px){
+ .live-preview-pane .helix-stage{min-height:300px}
+ .live-preview-pane .helix-stage svg{height:280px}
+ .live-preview-pane .protein-stage{min-height:230px}
+ .live-preview-pane .protein-stage svg{height:210px;min-height:210px}
+ .live-preview-pane .structure-canvas{height:300px;min-height:300px}
+}
