@@ -550,3 +550,17 @@ footer{font-size:14px!important;gap:18px;padding:25px 34px}
 .full-width-analysis .analysis-checklist span,.full-width-analysis .kid-explain{font-size:13px}
 .full-width-analysis .analysis-caveat,.full-width-analysis .model-result>p,.full-width-analysis .model-result>small{font-size:11px}
 @media(max-width:700px){.full-width-analysis .analysis-cards{grid-template-columns:1fr}.full-width-analysis .analysis-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.full-width-analysis .variant-form{grid-template-columns:1fr 1.5fr}}
+
+/* Beginner-first gene selection */
+.gene-picker{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.6fr);gap:12px;align-items:stretch;margin:12px 0}
+.gene-picker>label{display:grid;gap:7px;font-size:12px;color:#52685b}
+.gene-picker select{width:100%;padding:12px;border:1px solid #cbded0;background:#fff;color:#183b2a;font-size:14px}
+.gene-example-note{display:grid;align-content:center;gap:5px;padding:12px 14px;background:#f0f7f1;border:1px solid #d7e7da}
+.gene-example-note b{font-size:13px;color:#24553a}
+.gene-example-note span{font-size:12px;line-height:1.6;color:#52685b}
+.gene-example-note small{font-size:10px;color:#7b8b80}
+.advanced-variant-input{margin:10px 0 14px;border:1px solid #e0e8e1;background:#fbfdfb}
+.advanced-variant-input summary{padding:10px 12px;color:#617568;font-size:11px;cursor:pointer}
+.advanced-variant-input[open]{padding-bottom:10px}
+.advanced-variant-input .variant-form{padding:0 10px}
+@media(max-width:700px){.gene-picker{grid-template-columns:1fr}}
