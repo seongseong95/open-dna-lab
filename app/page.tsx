@@ -51,6 +51,10 @@ export default function Home() {
     setSequence(chars.join(""));
     setNotice(`위치 ${index + 1}의 염기를 ${base}(으)로 바꿨어요.`);
   }
+  function selectPosition(index: number) {
+    if (!length) return;
+    setSelectedPosition(Math.max(0, Math.min(index, length - 1)));
+  }
   function changeBaseAt(index: number, base: string) {
     const chars = cleanSequence.split("");
     if (index < 0 || index >= chars.length) return;
@@ -124,14 +128,14 @@ export default function Home() {
                   {notice && <div className="inline-notice"><Info size={14} />{notice}<button onClick={() => setNotice("")} aria-label="알림 닫기"><X size={13} /></button></div>}
                   <div className="position-editor">
                     <div className="position-editor-head"><div><strong>염기 위치별 편집</strong><span>원하는 위치를 선택한 뒤 A·T·G·C를 지정하세요.</span></div><span>{length} bp</span></div>
-                    <div className="position-grid">{cleanSequence.split("").map((base,i)=><button key={i} className={`position-base base-${base.toLowerCase()} ${selectedPosition===i?"is-selected":""} ${!/[ATGC]/.test(base)?"is-invalid":""}`} onClick={()=>setSelectedPosition(i)} aria-label={`위치 ${i+1} ${base} 선택`}><small>{i+1}</small><b>{base}</b></button>)}</div>
+                    <div className="position-grid">{cleanSequence.split("").map((base,i)=><button key={i} className={`position-base base-${base.toLowerCase()} ${selectedPosition===i?"is-selected":""} ${!/[ATGC]/.test(base)?"is-invalid":""}`} onClick={()=>selectPosition(i)} aria-label={`위치 ${i+1} ${base} 선택`}><small>{i+1}</small><b>{base}</b></button>)}</div>
                     <div className="base-edit-row"><span>선택 위치 <b>{length?selectedPosition+1:"-"}</b> · 현재 염기 <b>{cleanSequence[selectedPosition]||"-"}</b></span>{["A","T","G","C"].map(base=><button key={base} className={`base-button base-${base.toLowerCase()}`} disabled={!length} onClick={()=>changeBaseAt(selectedPosition,base)}>{base}</button>)}<button className="reverse-button" onClick={copyReverse}>상보적 역방향 <ArrowRight size={13}/></button></div>
                   </div>
                   {analysisOpen && <div className="analysis-result"><div className="result-heading"><div><span className="panel-kicker">QUICK ANALYSIS</span><h4><Activity size={17} /> 서열 기초 분석 결과</h4></div><button onClick={() => setAnalysisOpen(false)} aria-label="결과 닫기"><X size={16} /></button></div><div className="result-metrics"><div><span>서열 길이</span><strong>{length.toLocaleString()} <small>bp</small></strong></div><div><span>GC 비율</span><strong>{gc}<small>%</small></strong></div><div><span>유효성</span><strong className="valid-result"><Check size={15} /> {valid ? "정상" : "확인 필요"}</strong></div></div><div className="gc-bar"><div style={{ width: `${gc}%` }} /></div><p>GC 비율은 전체 염기 중 구아닌(G)과 사이토신(C)이 차지하는 비율입니다. 이 결과는 기본 서열 통계이며 유전자 기능이나 건강 상태를 예측하지 않습니다.</p></div>}
                   <div className="editor-footnote"><Info size={14} /> 이 편집기는 교육용 예제 서열을 다룹니다. 실제 생물학적 실험이나 DNA 합성을 수행하지 않습니다.</div>
                 </section>
-                <aside className="live-preview-pane"><div className="live-preview-title"><div><span className="panel-kicker">LIVE RESPONSE</span><h4>실시간 구조 미리보기</h4></div><span className={valid?"preview-valid":"preview-invalid"}>{valid?"구성 가능":"구성 오류"}</span></div>
-                  <MolecularPreview sequence={cleanSequence} original={original} valid={valid} selectedPosition={selectedPosition} onSelectPosition={setSelectedPosition} />
+                <aside className="live-preview-pane"><div className="live-preview-title"><div><span className="panel-kicker">LIVE RESPONSE</span><h4>실시간 구조 미리보기</h4></div><span className={valid?"preview-valid":"preview-invalid"}>{valid?"서열 형식 유효":"입력 오류"}</span></div>
+                  <MolecularPreview sequence={cleanSequence} original={original} valid={valid} selectedPosition={selectedPosition} onSelectPosition={selectPosition} />
                   <div className="preview-edit-hint">미리보기의 염기·아미노산 또는 3D 구조의 잔기를 클릭해 편집 위치를 선택할 수 있어요.</div>
                 </aside>
               </div>
