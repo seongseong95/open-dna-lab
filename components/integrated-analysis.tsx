@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Activity, Atom, BookOpen, Brain, Dna, FlaskConical, Info, LoaderCircle, Microscope, Sparkles } from "lucide-react";
 
 const codons:Record<string,string>={TTT:"F",TTC:"F",TTA:"L",TTG:"L",TCT:"S",TCC:"S",TCA:"S",TCG:"S",TAT:"Y",TAC:"Y",TAA:"*",TAG:"*",TGT:"C",TGC:"C",TGA:"*",TGG:"W",CTT:"L",CTC:"L",CTA:"L",CTG:"L",CCT:"P",CCC:"P",CCA:"P",CCG:"P",CAT:"H",CAC:"H",CAA:"Q",CAG:"Q",CGT:"R",CGC:"R",CGA:"R",CGG:"R",ATT:"I",ATC:"I",ATA:"I",ATG:"M",ACT:"T",ACC:"T",ACA:"T",ACG:"T",AAT:"N",AAC:"N",AAA:"K",AAG:"K",AGT:"S",AGC:"S",AGA:"R",AGG:"R",GTT:"V",GTC:"V",GTA:"V",GTG:"V",GCT:"A",GCC:"A",GCA:"A",GCG:"A",GAT:"D",GAC:"D",GAA:"E",GAG:"E",GGT:"G",GGC:"G",GGA:"G",GGG:"G"};
@@ -11,7 +11,8 @@ type Result={provider:string;variant:string;scores:Record<string,number>;feature
 export default function IntegratedAnalysis({sequence}:{sequence:string}){
  const aa=useMemo(()=>translate(sequence),[sequence]);const p=useMemo(()=>properties(aa),[aa]);
  const [chromosome,setChromosome]=useState("17"),[position,setPosition]=useState(""),[ref,setRef]=useState("A"),[alt,setAlt]=useState("G"),[condition,setCondition]=useState("UBERON:0000178_CL:0001054");
- const [atlas,setAtlas]=useState<Result|null>(null),[ag2,setAg2]=useState<any>(null),[loading,setLoading]=useState(""),[error,setError]=useState("");
+ const [atlas,setAtlas]=useState<Result|null>(null),[ag2,setAg2]=useState<any>(null),[loading,setLoading]=useState(""),[error,setError]=useState(""),[apiStatus,setApiStatus]=useState("확인 중");
+ useEffect(()=>{fetch("/api/alphagenome").then(r=>r.json()).then(d=>setApiStatus(d.atlas==="ready"?"API 연결됨":"API 키 설정 필요")).catch(()=>setApiStatus("연결 확인 실패"));},[]);
  async function call(action:string){setLoading(action);setError("");try{const response=await fetch("/api/alphagenome",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,chromosome,position:Number(position),ref,alt,condition})});const data=await response.json();if(!response.ok)throw new Error(data.error||"분석 요청 실패");if(action==="atlas")setAtlas(data);else setAg2(data);}catch(e:any){setError(e.message||"분석에 실패했습니다.");}finally{setLoading("");}}
  const features=atlas?.features||[];
  return <section className="integrated-analysis">
@@ -21,7 +22,7 @@ export default function IntegratedAnalysis({sequence}:{sequence:string}){
    <article className="analysis-card"><div className="analysis-card-title"><Microscope size={17}/> 구조와 기능 해석 <span>다음 분석 단계</span></div><ul className="analysis-checklist"><li><b>3D 접힘 모양</b><span>ESMFold 예측 구조를 확인하고 영역별 신뢰도를 함께 표시</span></li><li><b>단백질 도메인</b><span>Pfam / InterPro 데이터베이스와 서열을 대조</span></li><li><b>기능 및 위치</b><span>UniProt 주석과 기능성 모티프를 근거로 해석</span></li><li><b>변이 전후 비교</b><span>같은 조건에서 REF와 ALT 구조·성질 차이를 비교</span></li></ul><p className="kid-explain">쉽게 말하면: 모양만 보고 단백질의 일을 단정할 수는 없어요. 과학자들은 비슷한 단백질과 실험 기록도 함께 살펴봐요.</p></article>
   </div>
   <div className="genome-analysis">
-   <div className="genome-analysis-title"><Dna size={18}/><div><b>Google DeepMind 유전자 지도 분석</b><span>AlphaGenome Atlas + AlphaGenome 2</span></div></div>
+   <div className="genome-analysis-title"><Dna size={18}/><div><b>Google DeepMind 유전자 지도 분석</b><span>AlphaGenome Atlas + AlphaGenome 2 · {apiStatus}</span></div></div>
    <p className="genome-intro">DNA 한 글자의 변화가 유전자 작동과 RNA 생성에 어떤 영향을 줄지 비교합니다. 이 분석은 인간 GRCh38 기준 유전체 좌표가 필요합니다. 현재 편집기에 입력한 짧은 서열만으로는 염색체 위치를 추측하지 않습니다.</p>
    <div className="variant-form"><label>염색체<select value={chromosome} onChange={e=>setChromosome(e.target.value)}>{Array.from({length:22},(_,i)=><option key={i+1} value={String(i+1)}>chr{i+1}</option>)}<option value="X">chrX</option><option value="Y">chrY</option></select></label><label>위치 (GRCh38, 1-based)<input value={position} onChange={e=>setPosition(e.target.value.replace(/\D/g,""))} placeholder="예: 7668400" inputMode="numeric"/></label><label>기준 염기<input value={ref} maxLength={1} onChange={e=>setRef(e.target.value.toUpperCase().replace(/[^ATGC]/g,""))}/></label><label>변경 염기<input value={alt} maxLength={1} onChange={e=>setAlt(e.target.value.toUpperCase().replace(/[^ATGC]/g,""))}/></label></div>
    <label className="condition-field">분석할 세포·조직 조건<select value={condition} onChange={e=>setCondition(e.target.value)}><option value="UBERON:0000178_CL:0001054">혈액 단핵구 (예시 조건)</option><option value="UBERON:0002048">폐 조직</option><option value="UBERON:0000955">뇌 조직</option><option value="UBERON:0002107">간 조직</option><option value="UBERON:0000948">심장 조직</option></select></label>
