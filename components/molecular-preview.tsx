@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { Activity, Dna, Info, Layers3 } from "lucide-react";
 import MolecularStructureViewers from "@/components/molecular-structure-viewers";
+import IntegratedAnalysis from "@/components/integrated-analysis";
 
 type Props = { sequence: string; original: string; valid: boolean; selectedPosition: number; onSelectPosition: (position: number) => void };
 const codons: Record<string,string> = {
@@ -54,7 +55,8 @@ export default function MolecularPreview({sequence,original,valid,selectedPositi
    </article>
   </div>
   <MolecularStructureViewers sequence={sequence} original={original} valid={valid} onSelectPosition={onSelectPosition} />
-  <div className="molecular-note"><Info size={15}/><p><b>과학적 해석 범위:</b> DNA 그림은 염기 입력을 반영하는 교육용 이중나선 도식이며 실제 원자 좌표 기반 분자 시뮬레이션이 아닙니다. 단백질 그림은 코돈 번역 결과를 잔기 사슬로 표현한 개념도이며 실제 접힘 구조 예측이 아닙니다. 실제 단백질 3D 구조는 검증된 구조 예측 엔진과 라이선스 검토 후 연결해야 합니다.</p></div>
+  <div className="molecular-note"><Info size={15}/><p><b>과학적 해석 범위:</b> DNA 3D는 입력 서열 기반의 교육용 좌표 모델입니다. 단백질 3D는 ESMFold 예측 결과이며 실험으로 확인된 구조가 아닙니다. 예측 신뢰도와 실제 생물학적 기능은 구분해서 해석해야 합니다.</p></div>
+  <IntegratedAnalysis sequence={sequence} />
   <div className="molecular-result"><strong>실시간 변화 요약</strong><span>{changed? "기준 서열과 다른 부분이 있습니다.": "기준 서열과 동일합니다."}</span><span>{sequence.length} nt · {aa.length} aa · {pairChanged?"변경 감지":"변경 없음"}</span></div>
  </section>;
 }
