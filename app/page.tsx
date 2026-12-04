@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import AccountControl from "@/components/account-control";
 import DataCenter from "@/components/data-center";
 import MolecularPreview from "@/components/molecular-preview";
+import IntegratedAnalysis from "@/components/integrated-analysis";
 import {
   Activity, ArrowDownRight, ArrowRight, BookOpen, Check, ChevronDown,
   CircleHelp, Dna, FlaskConical, Globe2, Heart, Info, Layers3, Menu,
@@ -145,6 +146,7 @@ export default function Home() {
                   <div className="preview-edit-hint">미리보기의 염기·아미노산 또는 3D 구조의 잔기를 클릭해 편집 위치를 선택할 수 있어요.</div>
                 </aside>
               </div>
+              <div className="full-width-analysis"><IntegratedAnalysis sequence={cleanSequence} /></div>
             </div>}
             {tab === "research" && <DataCenter />}
             {tab === "community" && <div className="content-panel"><div className="panel-top"><div><div className="panel-kicker">COMMUNITY NOTES</div><h3><MessageSquare size={19} /> 열린 연구 커뮤니티</h3></div><span className="demo-chip"><span /> PREVIEW</span></div><div className="community-intro"><Users size={24} /><div><strong>질문하고, 기록하고, 함께 발견해요.</strong><p>탐구 과정과 결과를 공유하는 공간입니다.</p></div></div>{[{tag:"질문",title:"처음 DNA 서열을 볼 때 무엇부터 확인하면 좋을까요?",author:"Open DNA Lab",date:"예시 게시글"},{tag:"탐구 노트",title:"GC 비율을 직접 계산해 본 기록",author:"Open DNA Lab",date:"예시 게시글"}].map((p) => <article className="post-item" key={p.title}><span>{p.tag}</span><div><h4>{p.title}</h4><small>{p.author} · {p.date}</small></div><MessageSquare size={16} /></article>)}<button className="primary-button community-button" onClick={() => setNotice("게시글 작성은 계정 및 커뮤니티 기능 개발 후 제공할 예정이에요.")}>첫 연구 기록 남기기 <ArrowRight size={16} /></button><p className="coming-note"><Info size={15} /> 게시글·댓글·연구 버전 관리 기능은 다음 개발 단계에서 연결됩니다.</p></div>}
