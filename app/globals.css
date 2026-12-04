@@ -397,3 +397,60 @@ footer{font-size:14px!important;gap:18px;padding:25px 34px}
 
 /* Sequence-driven molecular structure prediction */
 .protein-overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#62746a;font-size:13px;pointer-events:none}.fold-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:13px;padding:13px;background:#eef5f0;border:1px solid #dce9df}.fold-controls strong{font-size:13px;color:#1d4a32}.fold-controls p{margin:5px 0 0;color:#68796e;font-size:11px;line-height:1.6}.fold-controls button,.fold-result button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:10px 13px;background:#176b49;color:#fff;border:1px solid #176b49;font-size:12px;font-weight:700}.fold-controls button:disabled{opacity:.5;cursor:not-allowed}.fold-result{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 13px;border:1px solid #cfe3d4;background:#f5faf6;color:#2c6445;font-size:12px}.fold-result span{color:#617568}.fold-result button{margin-left:auto;padding:7px 10px}.fold-error{margin-top:10px;padding:11px 13px;background:#fff0f0;border:1px solid #f0cccc;color:#ad3434;font-size:12px;line-height:1.6}.structure-source{display:flex;gap:15px;margin-top:10px}.structure-source a{display:inline-flex;align-items:center;gap:5px;color:#557461;font-size:10px}.spin{animation:foldspin 1s linear infinite}@keyframes foldspin{to{transform:rotate(360deg)}}@media(max-width:680px){.fold-controls{align-items:stretch;flex-direction:column}.fold-controls button{width:100%}.fold-result button{margin-left:0}.structure-card-head strong{font-size:11px}}
+
+/* Split-pane sequence editor and live structure workspace */
+.editor-panel-wide{width:100%;max-width:none}
+.editor-workbench{display:grid;grid-template-columns:minmax(340px,.88fr) minmax(480px,1.12fr);gap:18px;align-items:start;margin-top:18px}
+.sequence-workspace{min-width:0}
+.live-preview-pane{position:sticky;top:16px;min-width:0;max-height:calc(100vh - 32px);overflow:auto;border:1px solid #d7e4da;background:#f8fbf8;padding:15px}
+.live-preview-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.live-preview-title h4{margin:5px 0 0;font-size:17px;color:#183d2b}
+.preview-valid,.preview-invalid{font-size:11px;font-weight:700;padding:6px 9px;background:#e7f2eb;color:#176b49;white-space:nowrap}
+.preview-invalid{background:#fff0f0;color:#b52e2e}
+.live-preview-pane .molecular-lab{margin:0;padding:0;border:0;background:transparent}
+.live-preview-pane .molecular-heading{display:none}
+.live-preview-pane .molecular-grid{grid-template-columns:1fr;gap:10px}
+.live-preview-pane .molecule-card{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:stretch}
+.live-preview-pane .molecule-card-title{grid-column:1/-1;padding:9px 11px;font-size:12px}
+.live-preview-pane .helix-stage,.live-preview-pane .protein-stage{min-height:175px;padding:5px}
+.live-preview-pane .helix-stage svg{height:160px;width:100%}
+.live-preview-pane .protein-stage svg{min-height:110px}
+.live-preview-pane .helix-caption{font-size:9px}
+.live-preview-pane .molecule-legend,.live-preview-pane .protein-summary{grid-column:1/-1;padding:7px;font-size:9px}
+.live-preview-pane .structure-viewer-section{margin-top:12px;padding:10px}
+.live-preview-pane .structure-viewer-head{margin-bottom:8px}
+.live-preview-pane .structure-viewer-head h4{font-size:13px}
+.live-preview-pane .structure-viewer-grid{grid-template-columns:1fr;gap:9px}
+.live-preview-pane .structure-card-head{padding:8px 10px}
+.live-preview-pane .structure-card-head strong{font-size:10px}
+.live-preview-pane .structure-canvas{height:205px}
+.live-preview-pane .fold-controls{padding:9px;gap:8px;flex-direction:column;align-items:stretch}
+.live-preview-pane .fold-controls p{font-size:10px}
+.live-preview-pane .fold-controls button{justify-content:center}
+.live-preview-pane .structure-edit-status p{font-size:10px}
+.live-preview-pane .molecular-note{padding:8px;margin-top:8px}
+.live-preview-pane .molecular-note p{font-size:10px}
+.live-preview-pane .molecular-result{font-size:10px}
+.preview-edit-hint{margin-top:10px;padding:9px 10px;background:#edf5ef;color:#315d43;font-size:11px;line-height:1.6}
+.position-editor{margin-top:20px;border:1px solid #dce7df;background:#fbfdfb}
+.position-editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 13px;border-bottom:1px solid #e4ece6}
+.position-editor-head div{display:grid;gap:4px}
+.position-editor-head strong{font-size:14px;color:#173e2b}
+.position-editor-head span{font-size:11px;color:#64756a}
+.position-editor-head>span{font:12px 'DM Mono',monospace;color:#26724c}
+.position-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(35px,1fr));gap:4px;padding:10px;max-height:250px;overflow:auto}
+.position-base{display:grid;gap:2px;justify-items:center;align-content:center;min-width:0;height:47px;border:1px solid #dce7df;background:white;color:#1d3326}
+.position-base small{font:9px 'DM Mono',monospace;color:#78877d}
+.position-base b{font:700 14px 'DM Mono',monospace}
+.position-base.is-selected{outline:2px solid #e4a23d;border-color:#e4a23d;background:#fff8e9}
+.position-base.is-invalid{background:#fff0f0;color:#b52e2e;border-color:#efcaca}
+.base-edit-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid #e4ece6}
+.base-edit-row>span{margin-right:auto;font-size:11px;color:#52665a}
+.base-edit-row>span b{color:#163e2a}
+.base-edit-row .base-button{width:32px;height:32px}
+.base-edit-row .base-button:disabled{opacity:.4}
+.base-edit-row .reverse-button{margin-left:4px}
+.molecule-card svg g{cursor:pointer}
+@media(max-width:1180px){.editor-workbench{grid-template-columns:minmax(300px,.9fr) minmax(380px,1.1fr);gap:12px}.live-preview-pane{padding:10px}}
+@media(max-width:900px){.editor-workbench{grid-template-columns:1fr}.live-preview-pane{position:relative;top:auto;max-height:none;overflow:visible}.live-preview-pane .molecular-grid{grid-template-columns:1fr 1fr}.live-preview-pane .structure-viewer-grid{grid-template-columns:1fr 1fr}.live-preview-pane .structure-canvas{height:220px}}
+@media(max-width:600px){.live-preview-pane .molecular-grid,.live-preview-pane .structure-viewer-grid{grid-template-columns:1fr}.live-preview-pane .molecule-card{grid-template-columns:1fr}.position-grid{grid-template-columns:repeat(auto-fill,minmax(31px,1fr));gap:3px;padding:7px}.position-base{height:42px}.base-edit-row{gap:5px}.base-edit-row>span{width:100%;margin-bottom:4px}.live-preview-title h4{font-size:15px}}
