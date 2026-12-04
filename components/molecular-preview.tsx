@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { Activity, Dna, Info, Layers3 } from "lucide-react";
+import MolecularStructureViewers from "@/components/molecular-structure-viewers";
 
 type Props = { sequence: string; original: string; valid: boolean };
 const codons: Record<string,string> = {
@@ -52,6 +53,7 @@ export default function MolecularPreview({sequence,original,valid}:Props) {
     <div className="protein-summary"><strong>{aa.length} aa</strong><span>{aa.filter(x=>x==="*").length?"종결 코돈 포함":"종결 코돈 미확인"}</span><span>{aa.length?"아미노산 서열 생성":"번역 결과 없음"}</span></div>
    </article>
   </div>
+  <MolecularStructureViewers sequence={sequence} original={original} valid={valid} />
   <div className="molecular-note"><Info size={15}/><p><b>과학적 해석 범위:</b> DNA 그림은 염기 입력을 반영하는 교육용 이중나선 도식이며 실제 원자 좌표 기반 분자 시뮬레이션이 아닙니다. 단백질 그림은 코돈 번역 결과를 잔기 사슬로 표현한 개념도이며 실제 접힘 구조 예측이 아닙니다. 실제 단백질 3D 구조는 검증된 구조 예측 엔진과 라이선스 검토 후 연결해야 합니다.</p></div>
   <div className="molecular-result"><strong>실시간 변화 요약</strong><span>{changed? "기준 서열과 다른 부분이 있습니다.": "기준 서열과 동일합니다."}</span><span>{sequence.length} nt · {aa.length} aa · {pairChanged?"변경 감지":"변경 없음"}</span></div>
  </section>;
