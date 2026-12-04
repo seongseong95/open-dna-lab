@@ -7,7 +7,7 @@ export async function POST(request: NextRequest) {
     const sequence = String(body?.sequence ?? "").toUpperCase().replace(/\s/g, "");
     if (!sequence || sequence.length < 10) return NextResponse.json({ error: "단백질 서열은 10개 이상의 아미노산이어야 합니다." }, { status: 400 });
     if (sequence.length > 400) return NextResponse.json({ error: "현재 구조 예측은 400개 아미노산 이하만 지원합니다." }, { status: 413 });
-    if ([...sequence].some((aa) => !ALLOWED.has(aa))) return NextResponse.json({ error: "표준 아미노산 20종 문자만 허용됩니다." }, { status: 400 });
+    if (sequence.split("").some((aa) => !ALLOWED.has(aa))) return NextResponse.json({ error: "표준 아미노산 20종 문자만 허용됩니다." }, { status: 400 });
     const response = await fetch("https://api.esmatlas.com/foldSequence/v1/pdb/", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
