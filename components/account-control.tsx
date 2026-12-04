@@ -48,6 +48,12 @@ export default function AccountControl() {
   const [sequenceText, setSequenceText] = useState("ATGCGTACGTTAGCTAGCTAACGGTACCTGATCGATCG");
 
   useEffect(() => {
+    const openAccount = () => { setOpen(true); setMessage(""); };
+    window.addEventListener("open-dna-account", openAccount);
+    return () => window.removeEventListener("open-dna-account", openAccount);
+  }, []);
+
+  useEffect(() => {
     if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
     const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => setSession(nextSession));
