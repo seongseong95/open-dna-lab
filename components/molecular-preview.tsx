@@ -20,7 +20,7 @@ function translate(seq:string) {
 export default function MolecularPreview({sequence,original,valid,selectedPosition,onSelectPosition}:Props) {
  const aa=useMemo(()=>translate(sequence),[sequence]);
  const changed=sequence!==original;
- const points=useMemo(()=>aa.slice(0,34).map((v,i)=>({x:34+i*15,y:78+Math.sin(i*.72)*31+Math.cos(i*.31)*12,aa:v})),[aa]);
+ const points=useMemo(()=>aa.slice(0,34).map((v,i)=>({x:24+i*(492/Math.max(1,Math.min(aa.length,34)-1)),y:78+Math.sin(i*.72)*31+Math.cos(i*.31)*12,aa:v})),[aa]);
  const strandA=Array.from({length:18},(_,i)=>({y:18+i*15,x:112+Math.sin(i*.62)*47}));
  const strandB=Array.from({length:18},(_,i)=>({y:18+i*15,x:112-Math.sin(i*.62)*47}));
  const pairs=sequence.slice(0,18).split("");
@@ -46,7 +46,7 @@ export default function MolecularPreview({sequence,original,valid,selectedPositi
     <div className="protein-stage">
      {points.length>0?<svg viewBox="0 0 540 170" role="img" aria-label="코돈 번역 결과로 생성한 아미노산 사슬 개념도">
       <polyline points={points.map(p=>p.x+","+p.y).join(" ")} fill="none" stroke={!valid?"#dc5555":"#3e8bca"} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
-      {points.map((p,i)=><g key={i} onClick={()=>onSelectPosition(i*3)} style={{cursor:"pointer"}}><circle cx={p.x} cy={p.y} r="7" fill={!valid?"#dc5555":i%3===0?"#23845e":"#4b91cf"}/><text x={p.x} y={p.y-12} textAnchor="middle" fontSize="9" fill="#31473b">{p.aa}</text></g>)}
+      {points.map((p,i)=><g key={i} onClick={()=>onSelectPosition(i*3)} style={{cursor:"pointer"}}><circle cx={p.x} cy={p.y} r="7" fill={!valid?"#dc5555":Math.floor(selectedPosition/3)===i?"#f0a43a":i%3===0?"#23845e":"#4b91cf"}/><text x={p.x} y={p.y-12} textAnchor="middle" fontSize="9" fill="#31473b">{p.aa}</text></g>)}
      </svg>:<div className="protein-empty">3개 이상의 염기를 입력하면 코돈 번역 결과가 표시됩니다.</div>}
      <div className="helix-caption">첫 번째 염기부터 3개씩 읽은 번역 프레임 · 최대 34개 잔기 표시</div>
     </div>
