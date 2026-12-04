@@ -350,3 +350,13 @@ footer{font-size:14px!important;gap:18px;padding:25px 34px}
 .gene-record small,.source-record small{display:block;color:#435448;font-size:13px;line-height:1.6}.source-record{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.source-record>div{min-width:0}.source-record strong{font-size:16px;color:#14281c}.source-record>a{flex-shrink:0;color:#176b46;padding:8px}.source-license{font-size:12px;color:#304a38;margin-top:9px}
 .data-center-empty{display:flex;align-items:center;gap:10px;padding:22px;border:1px dashed #cbd9ce;color:#33483a;font-size:15px}.data-center-empty button{margin-left:auto;border:1px solid #aac8b3;background:#fff;padding:8px 12px;color:#145c39}.data-center-disclaimer{margin-top:18px;padding:13px;background:#f7f9f7;color:#33473a;font-size:13px;line-height:1.65}
 @media(max-width:680px){.data-center-intro{font-size:14px}.data-center-stats{gap:6px}.data-center-stats>div{padding:10px}.data-center-stats strong{font-size:18px}.data-center-stats span{font-size:11px}.gene-record,.source-record{padding:12px}.gene-record-meta span{font-size:11px}.gene-record small,.source-record small{font-size:12px}.source-record strong{font-size:14px}.data-center-disclaimer{font-size:12px}}
+
+
+/* Public gene reference import */
+.gene-import-button{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 12px;border:1px solid #b9d8c7;background:#edf6f0;color:#075b3e;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.gene-import-button:hover{background:#dff0e6}
+.gene-import-prompt{display:grid;gap:14px;margin:0 0 18px;padding:16px;border:1px solid #b9d8c7;background:#f3f8f4}
+.gene-import-prompt strong{display:flex;align-items:center;gap:8px;color:#075b3e}
+.gene-import-prompt p{margin:7px 0;color:#24352d;line-height:1.6}
+.gene-import-prompt small{color:#52675c;line-height:1.6}
+.gene-import-prompt .account-submit{justify-self:start}
