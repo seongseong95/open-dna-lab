@@ -292,3 +292,47 @@ footer{font-size:14px!important;gap:18px;padding:25px 34px}
  .account-projects small{font-size:13px!important}
  .toast{left:12px;right:12px;bottom:12px;max-width:none;font-size:14px}
 }
+
+
+/* Personal research workspace */
+.account-modal-wide{width:min(100%,1040px)}
+.account-back{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:#176b46;padding:10px 0 18px;font-size:16px}
+.research-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+.research-detail-card{min-width:0;border:1px solid var(--line);background:#fbfdfb;padding:20px}
+.research-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.research-detail-heading strong{display:flex;align-items:center;gap:8px;font-size:18px}
+.research-detail-heading span{font-size:13px;color:#425348}
+.research-detail-card>label,.research-detail-card form>label,.research-status-actions label{display:flex;flex-direction:column;gap:7px;margin:12px 0;color:#17251c;font-size:15px;font-weight:600}
+.research-detail-card input,.research-detail-card textarea,.research-detail-card select{width:100%;border:1px solid #cbd8ce;border-radius:3px;background:#fff;color:#080b09;padding:12px 13px;font:16px/1.6 "Malgun Gothic","맑은 고딕",Arial,sans-serif;resize:vertical}
+.research-detail-card input:focus,.research-detail-card textarea:focus,.research-detail-card select:focus{outline:2px solid #b8d8c3;border-color:#4b9a70}
+.research-status-actions{border-top:1px solid var(--line);margin-top:17px;padding-top:8px}
+.sequence-preview{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.sequence-preview span{background:#edf5ef;color:#205b3b;padding:6px 9px;font-size:13px}
+.saved-sequences{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.saved-sequences article{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border:1px solid var(--line);padding:12px;background:white}
+.saved-sequences article>div{min-width:0;display:flex;flex-direction:column;gap:6px}
+.saved-sequences strong{font-size:15px;overflow-wrap:anywhere}
+.saved-sequences small{font-size:13px!important;color:#435448;line-height:1.5!important}
+.saved-sequences code{font:12px/1.6 "DM Mono",monospace;color:#246c4c;overflow-wrap:anywhere}
+.saved-sequences button{border:0;background:#f8eeee;color:#9b4242;padding:8px;flex-shrink:0}
+.project-open-item{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:#fff;padding:14px;color:#0a110c}
+.project-open-item:hover{border-color:#8ab99a;background:#f8fbf8}
+.project-open-item>div{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.project-open-item strong{font-size:16px;overflow-wrap:anywhere}
+.project-open-item small{font-size:13px!important;color:#425348;line-height:1.5!important}
+.project-open-item>span{flex-shrink:0;background:#eef5ef;color:#225b3c;padding:6px 9px;font-size:13px}
+.project-open-item>svg{flex-shrink:0;color:#26734b}
+.account-projects{gap:9px}
+.account-projects article{padding:0;border:0}
+@media(max-width:760px){
+ .account-modal-wide{width:min(100%,600px)}
+ .research-detail-grid{grid-template-columns:1fr}
+ .research-detail-card{padding:16px}
+ .research-detail-heading strong{font-size:16px}
+ .research-detail-card>label,.research-detail-card form>label,.research-status-actions label{font-size:14px}
+ .research-detail-card input,.research-detail-card textarea,.research-detail-card select{font-size:15px}
+ .project-open-item{align-items:flex-start;padding:12px;gap:8px}
+ .project-open-item strong{font-size:14px}
+ .project-open-item small{font-size:12px!important}
+ .project-open-item>span{font-size:11px}
+}
