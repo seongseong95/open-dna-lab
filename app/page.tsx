@@ -51,7 +51,15 @@ export default function Home() {
     setSequence(chars.join(""));
     setNotice(`위치 ${index + 1}의 염기를 ${base}(으)로 바꿨어요.`);
   }
-  function changeBaseAt(index: number, base: string) {\n    const chars = cleanSequence.split("");\n    if (index < 0 || index >= chars.length) return;\n    chars[index] = base;\n    setSequence(chars.join(""));\n    setSelectedPosition(index);\n    setNotice(`위치 ${index + 1}을 ${base}(으)로 변경했어요.`);\n  }\n  function reset() {
+  function changeBaseAt(index: number, base: string) {
+    const chars = cleanSequence.split("");
+    if (index < 0 || index >= chars.length) return;
+    chars[index] = base;
+    setSequence(chars.join(""));
+    setSelectedPosition(index);
+    setNotice(`위치 ${index + 1}을 ${base}(으)로 변경했어요.`);
+  }
+  function reset() {
     setSequence(original);
     setNotice("기준 서열로 되돌렸어요.");
   }
