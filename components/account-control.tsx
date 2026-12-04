@@ -14,6 +14,12 @@ type SequenceRecord = {
   id: string; label: string; sequence_text: string; sequence_length: number;
   gc_percent: number | null; molecule_type: string; created_at: string;
 };
+type GeneReference = {
+  id: string; source_id: string | null; gene_symbol: string; gene_name: string | null;
+  organism: string; chromosome: string | null; start_position: number | null;
+  end_position: number | null; strand: string | null; reference_assembly: string | null;
+  external_id: string | null; description: string | null;
+};
 const projectFields = "id,title,summary,status,visibility,quality_tier,created_at,hypothesis,research_question,method_description,organism";
 const sequenceFields = "id,label,sequence_text,sequence_length,gc_percent,molecule_type,created_at";
 
@@ -46,9 +52,16 @@ export default function AccountControl() {
   const [sequences, setSequences] = useState<SequenceRecord[]>([]);
   const [sequenceLabel, setSequenceLabel] = useState("내 첫 DNA 서열");
   const [sequenceText, setSequenceText] = useState("ATGCGTACGTTAGCTAGCTAACGGTACCTGATCGATCG");
+  const [pendingGene, setPendingGene] = useState<GeneReference | null>(null);
 
   useEffect(() => {
-    const openAccount = () => { setOpen(true); setMessage(""); };
+    const openAccount = (event: Event) => {
+      const gene = (event as CustomEvent<GeneReference | undefined>).detail;
+      setPendingGene(gene || null);
+      setActiveProject(null);
+      setOpen(true);
+      setMessage(gene ? `${gene.gene_symbol} 참고 데이터를 연구실로 가져올 준비가 됐어요.` : "");
+    };
     window.addEventListener("open-dna-account", openAccount);
     return () => window.removeEventListener("open-dna-account", openAccount);
   }, []);
@@ -103,6 +116,49 @@ export default function AccountControl() {
     } catch (error: any) {
       setMessage(error.message || "요청을 처리하지 못했어요.");
     } finally { setBusy(false); }
+  }
+
+  async function importGeneReference() {
+    if (!supabase || !session?.user || !pendingGene) return;
+    setBusy(true); setMessage("");
+    const gene = pendingGene;
+    const sourceUrl = gene.external_id?.match(/NCBI Gene:(\\d+)/)?.[1]
+      ? `https://www.ncbi.nlm.nih.gov/gene/${gene.external_id.match(/NCBI Gene:(\\d+)/)?.[1]}`
+      : "https://www.ncbi.nlm.nih.gov/gene/";
+    const { data, error } = await supabase.from("research_projects").insert({
+      owner_id: session.user.id,
+      title: `${gene.gene_symbol} 공개 유전자 참고 프로젝트`,
+      summary: `NCBI Gene 공개 주석을 바탕으로 한 참고 프로젝트입니다. 염기서열 자체를 내려받은 것은 아니며, 좌표와 출처 메타데이터를 보존합니다.`,
+      organism: gene.organism,
+      source_id: gene.source_id,
+      visibility: "private",
+      status: "draft",
+      quality_tier: "exploratory",
+      license_name: "NCBI data use policy (check record-level notices)",
+      research_question: `${gene.gene_symbol} 유전자 주석과 기준 유전체 좌표를 탐색한다.`,
+      method_description: "공개 NCBI Gene 주석의 유전자 기호, 외부 ID, 기준 어셈블리, 염색체 좌표 및 방향을 참고 메타데이터로 기록. 실제 염기서열 분석 전에는 NCBI 원문에서 accession과 최신 주석을 재확인한다.",
+      citations: [{
+        source: "NCBI Gene",
+        external_id: gene.external_id,
+        url: sourceUrl,
+        gene_symbol: gene.gene_symbol,
+        assembly: gene.reference_assembly,
+        chromosome: gene.chromosome,
+        start: gene.start_position,
+        end: gene.end_position,
+        strand: gene.strand,
+        accessed_at: new Date().toISOString()
+      }]
+    }).select(projectFields).single();
+    if (error) setMessage(error.message);
+    else {
+      const created = data as Project;
+      setProjects((items) => [created, ...items]);
+      setPendingGene(null);
+      setMessage("공개 유전자 참고정보를 새 비공개 연구 프로젝트로 가져왔어요.");
+      await openProject(created);
+    }
+    setBusy(false);
   }
 
   async function createProject(event: FormEvent) {
@@ -252,6 +308,14 @@ export default function AccountControl() {
               </section>
             </div>
           </> : <>
+            {pendingGene && <section className="gene-import-prompt">
+              <div><strong><Dna size={16} /> 공개 데이터 가져오기</strong>
+                <p><b>{pendingGene.gene_symbol}</b> · {pendingGene.gene_name || pendingGene.organism}</p>
+                <small>{pendingGene.external_id} · {pendingGene.reference_assembly} · chr{pendingGene.chromosome}:{pendingGene.start_position?.toLocaleString()}–{pendingGene.end_position?.toLocaleString()} ({pendingGene.strand === "-" ? "역방향" : "정방향"})</small>
+                <p>염기서열을 임의로 복사하지 않고, 출처·좌표·어셈블리 정보를 프로젝트 인용 기록에 저장합니다.</p>
+              </div>
+              <button className="primary-button account-submit" onClick={importGeneReference} disabled={busy}>내 연구실로 가져오기 <ArrowRight size={15} /></button>
+            </section>}
             <form className="project-create" onSubmit={createProject}>
               <strong><Plus size={16} /> 새 연구 프로젝트</strong>
               <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="예: GC 비율과 서열 길이 비교" maxLength={120} required />
